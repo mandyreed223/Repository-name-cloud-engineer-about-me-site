@@ -1,26 +1,29 @@
 # ☁️ Cloud Engineering Portfolio
-
 > Building cloud systems, breaking things responsibly, troubleshooting what happens next, and documenting the journey. ☁️🛠️
 
 Welcome to my cloud engineering portfolio.
 
-I’m an enterprise IT professional with 18 years of experience supporting users and business-critical technology environments, including more than 21 years with Allstate. I’m building on that foundation through hands-on cloud engineering and DevOps projects focused on AWS, Terraform, Infrastructure as Code, Linux, Docker, Kubernetes, CI/CD, automation, monitoring, reliability, and troubleshooting.
+I’m an enterprise IT professional with 18 years of experience supporting users and business-critical technology environments, including more than 21 years with Allstate. I’m building on that foundation through hands-on cloud engineering and DevOps projects focused on AWS, Terraform, Infrastructure as Code, Linux, Docker, Kubernetes, CI/CD, automation, monitoring, streaming data, reliability, and troubleshooting.
 
 Rather than stopping when something deploys successfully, I test behavior, follow dependencies, troubleshoot failures, validate recovery, and document what I learn.
 
 ## 🚀 Live Portfolio
-
-🌐 [mandyreed.com](https://mandyreed.com**)**
+🌐 [mandyreed.com](https://mandyreed.com)
 
 The portfolio itself is an AWS project, secured behind Amazon CloudFront with a private S3 origin, automatically deployed through GitHub Actions using OIDC federation and a least-privilege AWS IAM role, and extended with a Terraform-managed serverless visitor counter using API Gateway, Lambda, and DynamoDB.
 
+### 🔎 Explore Projects by Category
+
+The live website includes interactive project filters with automatically calculated counts: **All Projects**, **Architecture**, **Infrastructure as Code (IaC)**, **CI/CD**, **Containers**, and **Serverless**. Projects can belong to more than one category, so visitors can explore the work most relevant to their interests. The filter bar is responsive and keyboard accessible, and the number of matching projects updates automatically.
+
+The portfolio website itself is showcased separately as a live architecture project rather than duplicated in the filtered project gallery.
+
 ---
 
-**## 🏗️ Portfolio Architecture
-
+## 🏗️ Portfolio Architecture
 What started as a static AWS portfolio now has three connected paths: secure content delivery, automated deployment, and a Terraform-managed serverless visitor counter.
 
-**### 🌐 Secure Content Delivery**
+### 🌐 Secure Content Delivery****
 
 ```text
 
@@ -48,7 +51,7 @@ Amazon S3 stores the website files in a private bucket. Direct public access to 
 
 Amazon CloudFront securely delivers the website and accesses the private S3 origin through Origin Access Control (OAC). AWS Certificate Manager provides the TLS certificate used by CloudFront to serve `mandyreed.com` and `www.mandyreed.com` over HTTPS, while Route 53 provides DNS routing for the custom domain.
 
-**### ⚙️ Automated Deployment**
+### ⚙️ Automated Deployment****
 
 ```text
 
@@ -80,7 +83,7 @@ GitHub Actions automatically deploys changes pushed to the `main` branch. The wo
 
 After AWS validates the repository and branch claims, the workflow receives temporary credentials, uploads the website files to S3, and creates a CloudFront invalidation so updated content can be served without a manual AWS Console deployment.
 
-**### 👀 Terraform-Managed Serverless Visitor Counter**
+### 👀 Terraform-Managed Serverless Visitor Counter****
 
 ```text
 
@@ -130,7 +133,7 @@ Terraform manages the visitor-counter backend, including:
 
 The existing S3, CloudFront, Route 53, and ACM portfolio infrastructure predates this Terraform configuration. Terraform currently manages the serverless visitor-counter backend rather than the entire portfolio infrastructure.
 
-**### 🔗 Terraform Resource Linkage in This Project**
+### 🔗 Terraform Resource Linkage in This Project****
 
 Several references connect the backend without manually copying AWS-generated values:
 
@@ -168,10 +171,9 @@ The API execution ARN scopes the Lambda invocation permission to API Gateway.
 
 Those references are what turn the individual AWS resources into one working serverless request path.
 
-**---**
+****---****
 
-**## 👋 About Me
-
+## 👋 About Me
 I’m an enterprise IT professional with 18 years of experience supporting users and business-critical technology environments, including more than 21 years with Allstate. My background includes technical troubleshooting, incident resolution, customer support, documentation, access management, Microsoft 365, Active Directory, and enterprise IT operations.
 
 Building on that foundation, I’ve expanded my hands-on experience into cloud engineering and DevOps through projects using AWS, Terraform, Infrastructure as Code, Linux, Docker, Kubernetes, Amazon EKS, Amazon ECR, Amazon ECS, AWS Fargate, Jenkins, CI/CD, automation, monitoring, autoscaling, databases, and highly available cloud architectures.
@@ -185,12 +187,15 @@ My goal is to combine my enterprise IT experience with modern cloud engineering 
 ---
 
 # 🛠️ Cloud & DevOps Skills
-
 These technologies represent tools, services, and engineering concepts I have used through hands-on projects.
 
 ### ☁️ AWS & Cloud
-
 * Amazon EC2
+* Amazon Kinesis Data Streams
+* Amazon SQS
+* Amazon SNS
+* Amazon EventBridge Scheduler
+* AWS CloudFormation
 
 * Amazon S3
 
@@ -267,8 +272,8 @@ These technologies represent tools, services, and engineering concepts I have us
 * Translate
 
 ### 🏗️ Terraform & Infrastructure as Code
-
 * Terraform
+* CloudFormation parameters and resource references
 
 * Infrastructure as Code
 
@@ -291,7 +296,6 @@ These technologies represent tools, services, and engineering concepts I have us
 * Infrastructure Troubleshooting
 
 ### ☸️ Kubernetes & Containers
-
 * Kubernetes
 
 * Amazon EKS
@@ -361,7 +365,6 @@ These technologies represent tools, services, and engineering concepts I have us
 * Persistent Volumes
 
 ### 🔧 DevOps, Automation & Operations
-
 * Linux
 
 * AWS CLI
@@ -395,9 +398,12 @@ These technologies represent tools, services, and engineering concepts I have us
 * Systems Troubleshooting
 
 * Failure and Recovery Testing
+* Streaming data processing and failure isolation
+* Idempotent event processing
+* Partial batch failure handling
+* Dead-letter and quarantine queues
 
 ### 🗄️ Applications & Data
-
 * MySQL
 
 * MariaDB Client
@@ -421,17 +427,14 @@ These technologies represent tools, services, and engineering concepts I have us
 ---
 
 # ⭐ Featured Cloud & DevOps Projects
-
 These projects represent some of my strongest recent work and the progression from individual technologies into complete cloud architectures and automated delivery workflows.
 
 ## ✨ 🏗️ Highly Available 2-Tier AWS Architecture with Terraform
-
 > 🎃 Terraform Built It. I Broke It. Auto Scaling Brought It Back From the Dead.
 
 Built a production-inspired, highly available AWS architecture entirely with Terraform and deliberately tested it for failure, recovery, database persistence, monitoring, and complete teardown.
 
 ### Architecture
-
 ```text
 
 User
@@ -536,20 +539,73 @@ CloudWatch also captured the recovery process through the Target Group's `UnHeal
 
 Built. Tested. Broken on purpose. Recovered. Monitored. Destroyed. 💚
 
-💻 [View Repository](https://github.com/mandyreed223/terraform-ha-2tier-aws**)**
+💻 [View Repository](https://github.com/mandyreed223/terraform-ha-2tier-aws)
 
-✍️ [Read the Story on Medium](https://medium.com/@mandymreed/i-built-a-highly-available-aws-architecture-then-i-started-killing-ec2-instances-6f6996657256**)**
+✍️ [Read the Story on Medium](https://medium.com/@mandymreed/i-built-a-highly-available-aws-architecture-then-i-started-killing-ec2-instances-6f6996657256)
+
+---
+
+## ⚡ Real-Time AWS Network Telemetry Pipeline
+
+> I built a real-time AWS pipeline. My kitten had other plans. 🐾😂
+
+Built a Terraform-managed, event-driven pipeline that ingests simulated network telemetry, processes streaming events, and persists classified records in DynamoDB. Tested failure handling and recovery rather than stopping at a successful deployment.
+
+### Data flow
+
+```text
+Python Telemetry Generator
+  ↓
+Amazon Kinesis Data Streams
+  ↓
+AWS Lambda (validation + classification)
+  ├── Valid events → Amazon DynamoDB
+  ├── Malformed events → Amazon SQS quarantine
+  └── Failed batches → Amazon SQS failure destination
+
+Amazon CloudWatch → Amazon SNS alerts
+```
+
+The project explores **partial batch failure handling**, **idempotent DynamoDB writes**, **malformed-record isolation**, and CloudWatch monitoring and alerting. I deliberately injected problematic records and tested how the pipeline handled failures without losing sight of the healthy processing path.
+
+💻 [View Repository](https://github.com/mandyreed223/aws-realtime-network-telemetry)
+
+✍️ [Read the Story on Medium](https://medium.com/@mandymreed) (article: *I Built a Real-Time AWS Pipeline. My Kitten Had Other Plans.*)
+
+---
+
+## 🏗️ Highly Available WordPress with AWS CloudFormation
+
+> I turned a simple AWS assignment into four days of CloudFormation chaos. 😂
+
+Expanded a WordPress infrastructure assignment into a production-inspired, multi-AZ architecture defined with AWS CloudFormation. The environment included an Application Load Balancer, Auto Scaling Group with private EC2 application instances, shared Amazon EFS storage, Multi-AZ Amazon RDS MariaDB, AWS Secrets Manager, Systems Manager, HTTPS with ACM, Route 53, and CloudWatch monitoring.
+
+### Architecture
+
+```text
+Visitors → Route 53 → HTTPS Application Load Balancer
+                              ↓
+                   EC2 Auto Scaling Group
+                     (private, multi-AZ)
+                        ↙         ↘
+                  Amazon EFS    Amazon RDS
+                                 (Multi-AZ)
+```
+
+Used CloudFormation parameters and resource references to connect infrastructure components. Tested manual capacity adjustments and application recovery. **EventBridge Scheduler schedules were defined but left disabled by default**, so this project does not claim that scheduled start/stop automation was enabled or validated.
+
+💻 [View Repository](https://github.com/mandyreed223/aws-cloudformation-wordpress-automation)
+
+✍️ [Read the Story on Medium](https://medium.com/@mandymreed) (article: *I Turned a Simple AWS Assignment Into Four Days of CloudFormation Chaos.*)
 
 ---
 
 ## 🚀 Jenkins CI/CD Pipeline to AWS ECS Fargate
-
 > I built a CI/CD pipeline. Then I broke the pipeline. 💀
 
 Built an end-to-end CI/CD pipeline connecting GitHub, Jenkins, Docker, Amazon ECR, Amazon ECS, and AWS Fargate.
 
 ### Pipeline
-
 ```text
 
 GitHub Push
@@ -600,14 +656,13 @@ That experiment reinforced an important CI/CD lesson:
 
 > A pipeline that blocks a bad release is doing its job.
 
-💻 [View Repository](https://github.com/mandyreed223/jenkins-cicd-aws-pipeline**)**
+💻 [View Repository](https://github.com/mandyreed223/jenkins-cicd-aws-pipeline)
 
-✍️ [Read the Story on Medium](https://medium.com/@mandymreed/i-built-a-ci-cd-pipeline-then-i-broke-the-pipeline-2397aae6bc7b**)**
+✍️ [Read the Story on Medium](https://medium.com/@mandymreed/i-built-a-ci-cd-pipeline-then-i-broke-the-pipeline-2397aae6bc7b)
 
 ---
 
 ## 🏗️ Terraform Auto Scaling Architecture on AWS
-
 > I built an Auto Scaling architecture with Terraform. Then one tiny space broke everything. 😅
 
 Built a highly available AWS web architecture with Terraform using a custom VPC, multi-AZ networking, an Application Load Balancer, private EC2 instances, Launch Templates, Auto Scaling, Systems Manager, and remote Terraform state.
@@ -664,14 +719,13 @@ After correcting the User Data, Terraform created a new Launch Template version.
 
 The project also strengthened my understanding of Terraform resource linkage by following values such as VPC IDs, subnet IDs, Security Group IDs, Target Group ARNs, Launch Template references, and IAM resources as they moved between Terraform resources.
 
-💻 [View Repository](https://github.com/mandyreed223/terraform-asg-deployment**)**
+💻 [View Repository](https://github.com/mandyreed223/terraform-asg-deployment)
 
-✍️ [Read the Story on Medium](https://medium.com/@mandymreed/%EF%B8%8F-i-built-an-auto-scaling-architecture-with-terraform-then-one-tiny-space-broke-everything-c1f29147dcd5**)**
+✍️ [Read the Story on Medium](https://medium.com/@mandymreed/%EF%B8%8F-i-built-an-auto-scaling-architecture-with-terraform-then-one-tiny-space-broke-everything-c1f29147dcd5)
 
 ---
 
 ## ☁️☸️ Amazon EKS Deployment
-
 > I put Kubernetes on AWS. Then I started deleting Pods. ☸️😈
 
 Moved Kubernetes from a local environment into AWS by deploying and operating a containerized application on Amazon EKS.
@@ -722,14 +776,13 @@ EKS • EC2 • VPC • Load Balancing • ECR • CloudWatch
 
 ```
 
-💻 [View Repository](https://github.com/mandyreed223/amazon-eks-deployment**)**
+💻 [View Repository](https://github.com/mandyreed223/amazon-eks-deployment)
 
-✍️ [Read the Story on Medium](https://medium.com/@mandymreed/i-put-kubernetes-on-aws-then-i-started-deleting-pods-%EF%B8%8F-6b5d9898773a**)**
+✍️ [Read the Story on Medium](https://medium.com/@mandymreed/i-put-kubernetes-on-aws-then-i-started-deleting-pods-%EF%B8%8F-6b5d9898773a)
 
 ---
 
 ## ☸️ WordPress + MySQL Multi-Tier Application on Kubernetes
-
 > I put WordPress and MySQL on Kubernetes. Then MySQL fought back. ⚔️
 
 Built a multi-tier WordPress and MySQL application on Kubernetes, moving beyond individual resources into application-to-database communication.
@@ -760,14 +813,13 @@ The project reinforced that a Pod showing `Running` does not automatically mean 
 
 Troubleshooting meant following the complete path between workloads, Services, configuration, storage, networking, database connectivity, and the application itself.
 
-💻 [View Repository](https://github.com/mandyreed223/kubernetes-multitier-application**)**
+💻 [View Repository](https://github.com/mandyreed223/kubernetes-multitier-application)
 
-✍️ [Read the Story on Medium](https://medium.com/@mandymreed/i-put-wordpress-and-mysql-on-kubernetes-then-mysql-fought-back-%EF%B8%8F-05a6370e0926**)**
+✍️ [Read the Story on Medium](https://medium.com/@mandymreed/i-put-wordpress-and-mysql-on-kubernetes-then-mysql-fought-back-%EF%B8%8F-05a6370e0926)
 
 ---
 
-**## 🌐 AWS Cloud Engineering Portfolio
-
+## 🌐 AWS Cloud Engineering Portfolio
 > It started as a static website. Then I secured it, automated it, and gave it a serverless backend. 😅
 
 This repository is both the source for my portfolio website and an active cloud engineering project.
@@ -792,14 +844,13 @@ Browser → API Gateway → Lambda → DynamoDB → Count Response
 
 ```
 
-💻 [View Repository](**https://github.com/mandyreed223/cloud-engineer-portfolio**)
+💻 [View Repository](https://github.com/mandyreed223/cloud-engineer-portfolio)
 
-✍️ [Read the Original Portfolio Story on Medium](**https://medium.com/@mandymreed/so-i-decided-i-needed-a-portfolio-website-what-could-possibly-go-wrong-5a726e889864**)
+✍️ [Read the Original Portfolio Story on Medium](https://medium.com/@mandymreed/so-i-decided-i-needed-a-portfolio-website-what-could-possibly-go-wrong-5a726e889864)
 
-**---**
+****---****
 
-**# 🧪 More Hands-On Projects
-
+# 🧪 More Hands-On Projects
 My portfolio also includes projects covering Kubernetes fundamentals and troubleshooting, Docker orchestration, earlier Jenkins work, serverless AWS services, automation, CI validation, and cloud-hosted applications.
 
 | Project                                 | Focus                                                               | GitHub                                                                            | Story                                                                                                                                                          |
@@ -838,8 +889,7 @@ My portfolio also includes projects covering Kubernetes fundamentals and trouble
 
 ---
 
-**# 📁 Portfolio Repository Structure
-
+# 📁 Portfolio Repository Structure
 ```text
 
 cloud-engineer-portfolio/
@@ -876,14 +926,12 @@ cloud-engineer-portfolio/
 
 Terraform working directories, state files, generated Lambda ZIP packages, and local test output are intentionally excluded from Git.
 
-**---**
+****---****
 
-**# 🧠 Engineering Approach
-
+# 🧠 Engineering Approach
 The technical tools change from project to project, but several principles keep showing up.
 
 ### ☁️ Deployment Is Only Step One
-
 A successful deployment does not automatically mean the application works.
 
 `terraform apply` can succeed while User Data fails.
@@ -895,7 +943,6 @@ A Kubernetes Pod can show `Running` while the application path is broken.
 I validate the infrastructure and the application behavior.
 
 ### 🔗 Infrastructure Is a Chain of References
-
 Terraform became easier to understand when I stopped seeing resources as isolated blocks and started following the values between them.
 
 ```text
@@ -960,6 +1007,9 @@ Lambda invocation permission
 
 Instead of manually copying names, IDs, and ARNs between resources, Terraform passes the values from the resources that create them into the resources that need them.
 
-### 🔎 Follow the Entire Path
+### ⚡ Failure Handling Is Part of the Architecture
 
+The Kinesis telemetry project reinforced that malformed events, transient failures, and retries are not edge cases to ignore. Quarantine queues, partial batch responses, idempotent writes, and monitoring help make the processing path more resilient and easier to troubleshoot.
+
+### 🔎 Follow the Entire Path
 When something fails, I try to follow the request or dependency path rather than guess
